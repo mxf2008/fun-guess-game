@@ -53,6 +53,7 @@
     .clear { background: linear-gradient(145deg, #f6d365, #fda085); }
     .newgame { background: linear-gradient(145deg, #43e97b, #38f9d7); grid-column: span 4; }
     button:hover { transform: scale(1.05); }
+    
     .result-panel {
       background: #111;
       border-radius: 25px;
@@ -60,7 +61,7 @@
       width: 500px;
       min-height: 500px;
       display: flex;
-      flex-direction: column-reverse; /* newest guess at top */
+      flex-direction: column;
       align-items: center;
       overflow-y: auto;
     }
@@ -90,7 +91,7 @@
     .feedback { color: #fff; font-size: 20px; margin-left: 15px; }
     .animal {
       width: 400px;
-      margin-top: 20px;
+      margin-bottom: 20px;
       border-radius: 15px;
       box-shadow: 0 0 20px #fff, 0 0 40px #f0f;
     }
@@ -103,6 +104,7 @@
 </head>
 <body>
 
+  <!-- Calculator/Game Panel -->
   <div class="calculator">
     <div id="display">0</div>
     <div class="info">Guess a number between <span id="minRange">1</span> and <span id="maxRange">99</span></div>
@@ -127,6 +129,7 @@
     </div>
   </div>
 
+  <!-- Result Panel -->
   <div class="result-panel" id="resultPanel"></div>
 
 <script>
@@ -135,13 +138,13 @@ let min = 1, max = 99;
 let target = Math.floor(Math.random()*(max-min+1))+min;
 let attempts = 0;
 
-// Large colorful animal images in base64
+// Large colorful animal images (base64)
 const animals = [
-  // Cute cat
+  // Cat
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARcAAACXCAYAAAD3vN4gAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAALEwAACxMBAJqcGAAABJ5JREFUeJzt3UENgCAUBNEFvD/P+zuA1Q9eQSLp2XtkJ0AAAAAAAAAAAAAAAAgJ3fAAAADw2u3b2Zr21+fVJd58l0mFfaMdx57/wV9+6sLAAAAAAAAAAAAACAu/4AAMcA9hgAAAAASUVORK5CYII=",
-  // Cute dog
+  // Dog
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARcAAACXCAYAAAD3vN4gAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAALEwAACxMBAJqcGAAABKZJREFUeJzt3UENgCAUBNEFvD/P+zOQC1Q9eQSLp2XtkJ0AAAAAAAAAAAAAAAAgJ3fAAAADw2u3b2Zr21+fVJd58l0mFfaMdx57/wV9+6sLAAAAAAAAAAAAACAu/4AAMcA9hgAAAAASUVORK5CYII=",
-  // Cute panda
+  // Panda
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARcAAACXCAYAAAD3vN4gAAAABHNCSVQICAgIfAhkiAAAAAlwSFlzAAALEwAACxMBAJqcGAAABKZJREFUeJzt3UENgCAUBNEFvD/P+zOQC1Q9eQSLp2XtkJ0AAAAAAAAAAAAAAAAgJ3fAAAADw2u3b2Zr21+fVJd58l0mFfaMdx57/wV9+6sLAAAAAAAAAAAAACAu/4AAMcA9hgAAAAASUVORK5CYII="
 ];
 
@@ -164,6 +167,7 @@ function submitGuess(){
 
   let entry = document.createElement('div');
   entry.className = 'guess-entry';
+
   // Stylish digits
   current.split('').forEach(d => {
     let dspan = document.createElement('div');
@@ -174,7 +178,7 @@ function submitGuess(){
 
   let fb = document.createElement('div');
   fb.className = 'feedback';
-  if(guess===target){
+  if(guess === target){
     fb.textContent = '✅ Correct!';
     entry.appendChild(fb);
     panel.prepend(entry);
@@ -182,15 +186,16 @@ function submitGuess(){
     let img = document.createElement('img');
     img.src = animals[Math.floor(Math.random()*animals.length)];
     img.className = 'animal';
-    panel.prepend(img);
+    panel.prepend(img); // animal on top
     return;
-  } else if(guess<target){
+  } else if(guess < target){
     fb.textContent = '⬆ Too low';
   } else {
     fb.textContent = '⬇ Too high';
   }
+
   entry.appendChild(fb);
-  panel.prepend(entry);
+  panel.prepend(entry); // newest guess always on top
   clearInput();
 }
 
